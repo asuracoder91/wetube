@@ -1,0 +1,10 @@
+extends base
+
+block content
+  .form-page
+    h2 Edit Video
+    form(method="POST")
+      input(name="title", type="text", placeholder="Title", value=video.title, required)
+      textarea(name="description", placeholder="Description", cols="30", rows="5")=video.description
+      input(name="hashtags", type="text", placeholder="Hashtags, separated by comma", value=video.hashtags.join(", "))
+      input(type="submit", value="Save")

@@ -1,0 +1,15 @@
+extends base
+
+include mixins/message
+
+block content
+  .auth-page
+    h2 Log In
+    +message("error", errorMessage)
+    form(method="POST")
+      input(name="username", type="text", placeholder="Username", required)
+      input(name="password", type="password", placeholder="Password", required)
+      input(type="submit", value="Log In")
+    .auth-link
+      span Don't have an account?
+      a(href="/join") Join

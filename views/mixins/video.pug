@@ -1,0 +1,14 @@
+mixin video(video)
+  .video-mixin
+    a(href=`/videos/${video._id}`)
+      .video-mixin__thumb
+        if video.thumbUrl
+          img(src=`/${video.thumbUrl}`, crossorigin)
+        else
+          div.video-mixin__thumb--default ▶
+      .video-mixin__data
+        h4.video-mixin__title=video.title
+        .video-mixin__meta
+          span #{video.meta.views} #{video.meta.views === 1 ? "view" : "views"}
+          span  •
+          span=new Date(video.createdAt).toLocaleDateString("ko-KR")

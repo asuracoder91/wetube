@@ -1,0 +1,4 @@
+mixin message(kind, text)
+  if text
+    .message(class=`message--${kind}`)
+      span=text

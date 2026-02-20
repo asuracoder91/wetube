@@ -1,0 +1,134 @@
+// Search page
+.search-page {
+  form {
+    max-width: 600px;
+    flex-direction: row;
+    gap: 0;
+    margin-bottom: 32px;
+
+    .search-input-wrap {
+      flex: 1;
+      position: relative;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      border-radius: $radius-full;
+      padding: 14px 24px;
+      background-color: $surface-color;
+      border: 1px solid $border-color;
+      font-size: 0.95rem;
+      padding-right: 52px;
+
+      &:focus {
+        border-color: $accent-color;
+      }
+    }
+
+    input[type="submit"] {
+      position: absolute;
+      right: 6px;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 8px 18px;
+      font-size: 0.85rem;
+      border-radius: $radius-full;
+
+      &:hover {
+        transform: translateY(-50%);
+      }
+    }
+  }
+
+  .no-results {
+    color: $text-tertiary;
+    font-size: 0.95rem;
+    padding: 40px 0;
+    text-align: center;
+  }
+}
+
+// 404 page
+.page-404 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 100px 24px;
+
+  .page-404__code {
+    font-size: 6rem;
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    background: linear-gradient(135deg, $accent-color, $text-tertiary);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1;
+    margin-bottom: 16px;
+  }
+
+  p {
+    color: $text-secondary;
+    font-size: 1rem;
+    margin-bottom: 24px;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background-color: $accent-color;
+    color: #fff;
+    padding: 10px 24px;
+    border-radius: $radius-full;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all $transition-fast;
+
+    &:hover {
+      background-color: $accent-hover;
+      transform: translateY(-1px);
+      color: #fff;
+    }
+  }
+}
+
+// Auth pages (join, login)
+.auth-page {
+  max-width: 420px;
+  margin: 0 auto;
+  padding-top: 40px;
+
+  h2 {
+    text-align: center;
+  }
+
+  form {
+    background-color: $surface-color;
+    border: 1px solid $border-color;
+    border-radius: $radius-lg;
+    padding: 32px;
+    max-width: 100%;
+  }
+
+  .auth-link {
+    text-align: center;
+    display: block;
+  }
+}
+
+// Upload & edit pages
+.form-page {
+  max-width: 600px;
+  margin: 0 auto;
+
+  form {
+    background-color: $surface-color;
+    border: 1px solid $border-color;
+    border-radius: $radius-lg;
+    padding: 32px;
+    max-width: 100%;
+  }
+}

@@ -1,0 +1,65 @@
+extends base
+
+block content
+  .watch-container
+    video#videoPlayer(src=`/${video.fileUrl}`)
+    .video-controller#videoController
+      .video-controller__column
+        span#play
+          i.fas.fa-play
+        .video-controller__time
+          span#currentTime 00:00
+          span /
+          span#totalTime 00:00
+      .video-controller__column
+        input#timeline(type="range", step="1", value="0", min="0")
+      .video-controller__column
+        span#mute
+          i.fas.fa-volume-up
+        input#volume(type="range", step="0.01", min="0", max="1", value="0.5")
+        span#fullScreen
+          i.fas.fa-expand
+    .video-info
+      h3=video.title
+      .video-info__meta
+        span #{video.meta.views} #{video.meta.views === 1 ? "view" : "views"}
+        span  •
+        span=new Date(video.createdAt).toLocaleDateString("ko-KR")
+      p.video-description=video.description
+      .video-info__hashtags
+        each tag in video.hashtags
+          span.hashtag=tag
+    .video-owner
+      if video.owner.avatarUrl
+        img.video-owner__avatar(src=`/${video.owner.avatarUrl}`)
+      a(href=`/users/${video.owner._id}`)=video.owner.name
+    if loggedIn
+      if String(video.owner._id) === String(loggedInUser._id)
+        .video-actions
+          a(href=`/videos/${video._id}/edit`) Edit Video
+          a.danger(href=`/videos/${video._id}/delete`) Delete Video
+
+    //- Comments Section
+    .comments
+      if loggedIn
+        form.comment-form#commentForm
+          textarea(name="text", placeholder="Write a comment...", required, cols="30", rows="3")
+          button(type="submit") Comment
+      .comments__list#commentsList
+        ul
+          each comment in video.comments
+            li.comment(data-id=comment._id)
+              .comment__data
+                if comment.owner.avatarUrl
+                  img.comment__avatar(src=`/${comment.owner.avatarUrl}`)
+                .comment__info
+                  a.comment__owner(href=`/users/${comment.owner._id}`)=comment.owner.name
+                  span.comment__text=comment.text
+                  span.comment__date=new Date(comment.createdAt).toLocaleDateString("ko-KR")
+              if loggedIn
+                if String(comment.owner._id) === String(loggedInUser._id)
+                  span.comment__delete ✕
+
+block scripts
+  script(src="/assets/js/videoPlayer.js")
+  script(src="/assets/js/commentSection.js")
